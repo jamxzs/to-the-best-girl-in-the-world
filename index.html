@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To the best girl in the world</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #8a1c4a;
+        }
+
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #b967d9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 1s forwards;
+        }
+
+        .password-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #d81b60;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7c5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .password-input:focus {
+            border-color: #d81b60;
+        }
+
+        .hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #ff7aa8; /* soft pink */
+  opacity: 0.8;
+}
+
+        .submit-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #b71550;
+            transform: scale(1.05);
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ccf1ce, #a6e999);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #d81b60;
+            text-align: center;
+            animation: pulse 2s infinite, float 3s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Content */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #d81b60;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+        }
+
+        .tab.active {
+            background: white;
+            color: #d81b60;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Love Letter Tab */
+        .letter {
+            padding: 30px;
+            /* more space inside */
+            line-height: 1.8;
+            /* make text easier to read */
+            background: #fff5f7;
+            border-radius: 20px;
+            /* softer corners */
+            border: 2px dashed #ffb7c5;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .letter h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #d81b60;
+        }
+
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-bottom: 15px;
+            /* adds space between paragraphs */
+            font-size: 17px;
+            /* slightly larger text */
+            text-align: justify;
+        }
+
+        .letter.expanded .letter-content {
+            max-height: 80vh;
+            /* gives more space to read */
+            overflow-y: auto;
+            padding-right: 15px;
+            padding-top: 10px;
+            /* small top padding */
+            scroll-behavior: smooth;
+        }
+
+
+        .letter-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: #ffb7c5;
+            border-radius: 3px;
+        }
+
+        /* Music Tab */
+        .song {
+            background: #f8e8ee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .song-icon {
+            font-size: 24px;
+            color: #d81b60;
+        }
+
+        .song-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .song-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .music-controls button {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .music-controls button:hover {
+            background: #b71550;
+        }
+
+        /* Notes Tab */
+        .note {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #d81b60;
+        }
+
+        /* Gallery Tab */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Decorative Elements */
+        .heart,
+        .teddy-bear {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #d81b60;
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .teddy-bear {
+            font-size: 32px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: 36px;
+            }
+
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2>Enter the secret code</h2>
+            <p class="hint">CLUE: Date kung kailan sinagot kita, este baliktad pala. Format: 2142026</p>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Our special code...">
+            <button class="submit-btn" id="submitPassword">Enter</button>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <h1 class="welcome-message">Happy Valentine's Day, love of my life!</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="tabs">
+            <button class="tab active" data-tab="love-letter"><span>❤️</span> Love Letter</button>
+            <button class="tab" data-tab="music"><span>🎵</span> Music</button>
+            <button class="tab" data-tab="notes"><span>📝</span> Notes</button>
+            <button class="tab" data-tab="gallery"><span>🌷</span> Gallery</button>
+        </div>
+
+        <div class="content-area">
+            <!-- Love Letter Tab SAMPLE MESSAGE -->
+            <div class="tab-content active" id="love-letter">
+                <h2>To my Baby dragon, Dreagon</h2>
+                <div class="letter" id="loveLetter">
+                    <div class="letter-header">
+                        <h3>(pipikunin muna kita bago pakiligin. JOKE)</h3>
+                        <span>👇 Click to open</span>
+                    </div>
+                    <div class="letter-content">
+                        <p>Hi Baby,</p>
+                        <br>
+                        <p>This is our 2nd Valentine’s together, pang 3rd na sana eh kung nag message ka lang
+sa akin ng mas maaga. Hays. Naaalala mo naman siguro na ikaw ang nag first move. But I&#39;m glad you did, kasi if hindi ka nagpapansin and nangulit sa akin dati (sobrang
+hangin ko na talaga sa part na &#39;to. Lol bawi ako later baby!) baka sa iba lang ako
+napunta di ba. What if yung girl na yon hindi pa kasing patient, understanding, kasing
+smart, kasing responsible daughter, sobrang sipag, sobrang galing magcook, maalaga
+and mapagbigay na ate, trusted na friend and higit sa lahat sobra sobrang bait na tao
+like you. (nakabawi na ba?) Edi kawawa naman ako? Huhu
+Kidding aside, I&#39;d like to believe na everything happens on its perfect time. Not late,
+not too early, just right on time. Tho personally, I really wished na mas maaga kita
+nakilala kasi medyo nanghihinayang ako doon sa mga bagay na namissed ko noong
+wala pa ako sa life mo. Part of me rin kinda wondering, kung ikaw yung first girlfriend
+ko and ako yung naging first girlfriend mo eh baka may kids na tayo ngayon and
+we&#39;re already living the life we&#39;ve been dreaming. Kasi syempre hindi na kita
+papakawalan. Yiiii. Pero yun nga, life has its own timeline. Maybe that night on the
+21st of February, the universe conspired to help me find you.</p>
+<br>
+                        <p>Happy Valentine&#39;s love of my life! Mahal na mahal kita. Mahal ka ni Aki, mahal ka ni
+Mom, mahal ka ni Papa, mahal ka ni Niki, mahal ka ni tita Belle, mahal ka nila Aiah,
+Eli, Marco, mahal ka ni one, mahal ka ng mga dogs, mahal ka ni God. Sobrang daming
+nagmamahal sayo! The reason why I took the opportunity to make this day more
+special is hindi lang para iparamdam sayo how much I love you but to remind you
+again and again na hindi lang ako yung nagmamahal sayo. Maybe ako lang yung
+sobrang OA and sobrang vocal, pero lagi ko sinasabi sayo po di ba... I believe and I
+am sure na the people around you, especially si Mama, si Papa and si Aki, mahal ka
+nila. Maybe hindi pa lang nila alam pano maexpress yon in words or in actions kaya
+for now ako na muna yung gagawa non for them. Kaya kapag feleing mo ang OA ng
+love na pinaparamdam ko sayo, kasi nandon na rin yung kay Aki, kay Mama and kay
+Papa. Hindi talaga ako yung OA. Mahal na mahal kita. Mahal ka naming lahat. If
+ever dumarating yung time na nagdodoubt ka or naququestion mo kung mahalaga ka
+ba sa mga tao na mahalaga sayo, balikan mo lang &#39;to love o kaya just call me. Mag
+moan ako. JOKE! Short break muna sa drama, baka kasi umiiyak ka na e. My cry baby.
+Cute mo. Sana love hindi mo maquestion yung worth mo just because hindi kaya ng
+ibang tao na iparamdam sayo na mahalaga ka. Valid na we feel bad about it pero it&#39;s
+important na we don&#39;t question ourselves dahil lang hindi natin makuha yung gusto
+natin answer sa ibang tao. We give the love we give kasi that&#39;s who we are, same
+goes, kung hindi natin mafeel na we are being reciprocated hindi yung feelings natin
+ang mali. Lagi mo sinasabi sa akin di ba, mahalin ko yung sarili ko. Una dapat mahalin
+yung sarili then when the cup is full yung apaw or sobra dun yun yung love na
+ibibigay sa iba. I hope finofollow mo rin ito. Kasi ayaw natin maging hypocrite di ba?
+Did you know na it is a privilege na mahalin mo at mabigyan ng pagkakataon na
+mahalin ka. I wish you could see yourself through my eyes for you to see kung gaano ka kaspecial. I bet kapag nakita mo, no one and nothing in this world will make you
+doubt kung gaano ka kahalaga, baka nga hindi na magmatter sayo kung anong sagot
+e. What I&#39;m trying to say is, yung mga tao sa paligid natin we can love them in a way
+na inohonor na tin kung ano or pano tayo magmahal and at the same time hindi tayo
+masasaktan if ever hindi natin sila maramdaman. We just need to fill our cup, love. Sa
+mga moment na sinusubok ka ng panahon o sinubok ka ng mga tao sa paligid mo, mga
+panahon na nagdodoubt ka, mga panahon na ang dami mong question kung bakit sila
+ganon o kung may kula ba sayo... At kung sa mga pagkakataon na yun wala ako para
+magpaalala sayo, sana marinig mo yung inner voice sayo (whether si Pondita man yan,
+si Ponyeta o si Pon paisa. Ay oops, iba na pala yan) na nagsasabi na SOBRANG
+WORTHY MO, SOBRANG SWERTE NG MGA TAO SA BUHAY MO, YOU ARE LOVE, YOU
+ARE EVERYTHING. Sana marinig mo yun love. Pero sana wag naman iba ibang boses
+marinig mo love, kabahan ka na non. Joke!</p>
+<br>
+                        <p>Pagod ka na ba sa drama? Haha shift na tayo ng mood, para na naman ako nag
+pepreach kanina e. Sorry baby.</p>
+                        <br>
+                        <p>Gusto sana kita landiin after natin mag emote para makabawi naman kaso hindi ko
+alam kung kakasya pa itong message ko sa website kapag marami pa akong ebas,
+kaya hindi ko na hahabaan ang sasabihin ko baby. Hehe
+I&#39;d like you to know na naaappreciate kita lagi, whenever you make time for me kahit
+busy ka and kahit pagod ka tapos itutulog mo na lang nagspend ka pa rin ng time
+para kausapin ako. Yung pagsesend mo sa akin ng vids sa tiktok, for cheering me up.
+For always making me feel loved, heard and seen. Kahit na ang random ng stories ko,
+kahit magulo ako magkwento, kahit ako mismo yung random. Haha never mo
+pinafeel sa akin na ang weird ko, never ko nafeel na hindi ka interested. Ikaw pa lang
+yung tao na nameet ko na kaya ako intindihin, kahit hindi ako magsalita gets mo ko.
+You see me. Ikaw lang yung nakakakita ng totoong ako. Ikaw yung nagparealize sa
+akin ng maraming bagay at nag encourage sa akin harapin yung mga bagay na
+tinatakbuhan ko before. Yung progress sa sarili ko, and this journey of becoming
+better, sobrang laki ng contribution mo love. Hindi mo alam kung gaaano katindi
+yung paghanga ko sa kung anong klaseng tao ka. Girlfriend man kita o hindi, and
+siguro kung mawalan man ako ng memory at makalimutan ko lahat about sayo tapos
+nakilala kita ulit... I&#39;m pretty sure na magiging masidhi pa rin yung paghanga ko sayo.
+Walang magbabago. Hindi mo lang alam kung gaano ka kaganda, even your soul.
+Alam mo lagi ko naririnig sa iba kapag tinatanong pano nila nameet yung &quot;the one&quot;
+lagi nila sinasabi &quot;youll just know&quot; or &quot;basta mararamdaman mo lang&quot; kahit sino
+parang di magegets yung ganon na sagot di ba? Yung iba baka isipin pa nga ang
+tamad nila sumagot. Haha Pero hindi e, I realized tama yung sagot nila, na yun lang
+talaga yung sagot. Walang explanation. You&#39;ll know he/she is the one kasi literally
+iisa lang yung tao na yon. Gets mo ba? Hindi ko alam pano iexplain. I mean yung
+feeling na your entire being sobrang sure na yung tao na yon, iba siya sa lahat at nag
+iisa lang siya. Yung parang yung soul mo mismo yung bumubulong na walang katulad
+tong tao na &#39;to. Yung ganon na pakiramdam, I cannot put into words kung ano
+exactly yung ganoon na feeling. The one is the one kasi sa milyong milyong tao sa
+mundo siya lang yung pinaka amazing para sayo. Yung tipong kahit kalabanin ka ng
+mundo at ipilit sayo na marami pang tao na mas maganda, mas matalino, mas higit etc. Wala ka na pake. Sa paningin mo siya na yung pinaka amazing e. Nagegets mo na
+ba? Sinabi ko kanina hindi ko alam pano ko eexplain di ba, kaya dinescribe ko na lang
+kung ano yung naramdaman ko. Drea, panatag ang buong puso at buong diwa ko sa
+kasiguraduhan na ikaw ang tao na gusto ko makasama habang buhay.</p>
+                        <br>
+                        <p>Love, gusto ko rin sana itake yung chance na magpasalamat sa presence mo and sa
+pagpapakita mo ng strength sa mga panahon na mahina ako even tho alam ko may
+mga pinagdadaanan ka rin. Kahit na sobrang hirap na para sayo, pinipilit mo
+intindihin yung situation. Maraming salamat sa mga bagay na nagagawa mo for me
+and for our relationship. Sorry kung lately madalas ka umiiyak because of me kahit
+alam ko sobrang deep ng concern mo sa akin. Naguiguilty pa rin ako. I know may
+worries and fear ka na hindi mo sinasabi, and ako yung reason. Please be gentle with
+yourself, baby. Wag ka na mag alala, love. Hindi ako mawawala. I promise hindi ako
+mawawala. Kaya sana magkaroon ka na ng peace of mind, nandito lang ako ha?
+Hindi kita iiwan. Hindi ako mawawala sayo.</p>
+                        <br>
+                        <p>Wait parang papunta na naman tayo sa MMK, so hanggang dito na lang muna. Haha</p>
+                        <br>
+                        <p>MALIGAYANG ARAW NG MGA PUSO PARA SA TAONG NILALAMAN NG PUSO KO.</p>
+                        <br>
+                        <p>Drea, mahal na mahal kita. You give me strength and you are my reason to live. In
+every lifetime, wala ako pipiliin at iibigin kundi ikaw. Ikaw lang akong higugmaon.</p>
+                        <br>
+                        <br>
+                        <p>Lami ko,</p>
+                        <p>Em</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Music Tab -->
+            <div class="tab-content" id="music">
+                <h2>Songs that remind me of you</h2>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Found</h4>
+                        <p>by Zach Webb</p>
+                        <audio id="song1" src="music/song1.mp3"></audio>
+                        <div class="music-controls">
+                            <button onclick="playSong('song1')">▶ Play</button>
+                            <button onclick="pauseSong('song1')">⏸ Pause</button>
+                            <button onclick="stopSong('song1')">⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Kalapastangan</h4>
+                        <p>by fitterkarma</p>
+                        <audio id="song2" src="music/song2.mp3"></audio>
+                        <div class="music-controls">
+                            <button onclick="playSong('song2')">▶ Play</button>
+                            <button onclick="pauseSong('song2')">⏸ Pause</button>
+                            <button onclick="stopSong('song2')">⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Your universe</h4>
+                        <p>by Rico Blanco</p>
+                        <audio id="song3" src="music/song3.mp3"></audio>
+                        <div class="music-controls">
+                            <button onclick="playSong('song3')">▶ Play</button>
+                            <button onclick="pauseSong('song3')">⏸ Pause</button>
+                            <button onclick="stopSong('song3')">⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Her (feat annika wells)</h4>
+                        <p>by JVKE</p>
+                        <audio id="song4" src="music/song4.mp3"></audio>
+                        <div class="music-controls">
+                            <button onclick="playSong('song4')">▶ Play</button>
+                            <button onclick="pauseSong('song4')">⏸ Pause</button>
+                            <button onclick="stopSong('song4')">⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Dulo ng pahina</h4>
+                        <p>by Wilbert Ross</p>
+                        <audio id="song5" src="music/song5.mp3"></audio>
+                        <div class="music-controls">
+                            <button onclick="playSong('song5')">▶ Play</button>
+                            <button onclick="pauseSong('song5')">⏸ Pause</button>
+                            <button onclick="stopSong('song5')">⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div class="tab-content" id="notes">
+                <h2>Some reminders</h2>
+                <div class="note">
+                    <p>Eat breakfast and bring your payong, love.</p>
+                </div>
+                <div class="note">
+                    <p>Ingat po lagi sa pagcommute and wag ka didikit. Hehe cover your legs pag uupo ka naka skirt and kapag may stairs be mindful po.</p>
+                </div>
+                <div class="note">
+                    <p>Always update mom and dad kapag may lakad ka, para alam nila saan ka hahanapin just in case.</p>
+                </div>
+                <div class="note">
+                    <p>Sleep early, wag ka po magpuyat. Wag po kalimutan itake meds mo lagi ha?</p>
+                </div>
+                <div class="note">
+                    <p>Always remember na mahal na mahal kita.</p>
+                </div>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div class="tab-content" id="gallery">
+                <h2>Yours</h2>
+                <div class="gallery">
+                    <div class="gallery-item"><img src="images/flower1.jfif" alt="Flower 1"></div>
+                    <div class="gallery-item"><img src="images/flower2.jfif" alt="Flower 2"></div>
+                    <div class="gallery-item"><img src="images/flower3.jfif" alt="Flower 3"></div>
+                    <div class="gallery-item"><img src="images/flower4.jfif" alt="Flower 4"></div>
+                    <div class="gallery-item"><img src="images/flower5.jfif" alt="Flower 5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="Expanded image">
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+    <div class="heart" style="top: 20%; right: 10%;">❤️</div>
+    <div class="teddy-bear" style="bottom: 10%; right: 5%;">🧸</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordModal = document.getElementById('passwordModal');
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+
+            submitPassword.addEventListener('click', function () {
+                if (passwordInput.value === '3212024') {    //PASSWORD HERE
+                    passwordModal.style.opacity = '0';
+                    setTimeout(() => {
+                        passwordModal.style.display = 'none';
+                        welcomeScreen.style.display = 'flex';
+                        setTimeout(() => {
+                            welcomeScreen.style.opacity = '0';
+                            setTimeout(() => {
+                                welcomeScreen.style.display = 'none';
+                                mainContent.style.display = 'block';
+                            }, 800);
+                        }, 2500);
+                    }, 500);
+                } else {
+                    passwordInput.value = '';
+                    passwordInput.placeholder = 'Try again, my love...';
+                    passwordInput.style.borderColor = '#ff4d4d';
+                    setTimeout(() => {
+                        passwordInput.style.borderColor = '#ffb7c5';
+                        passwordInput.placeholder = 'Our special word...';
+                    }, 1500);
+                }
+            });
+
+            passwordInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') submitPassword.click();
+            });
+
+            // Tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function () {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Letter toggle
+            const letter = document.getElementById('loveLetter');
+            letter.addEventListener('click', () => {
+                letter.classList.toggle('expanded');
+            });
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('img');
+
+            document.querySelectorAll('.gallery-item img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lightboxImg.src = img.src;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            lightbox.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+        });
+
+        // Music Controls
+        function playSong(id) {
+            const song = document.getElementById(id);
+            pauseAllSongs();
+            song.play();
+        }
+
+        function pauseSong(id) {
+            document.getElementById(id).pause();
+        }
+
+        function stopSong(id) {
+            const song = document.getElementById(id);
+            song.pause();
+            song.currentTime = 0;
+        }
+
+        function pauseAllSongs() {
+            document.querySelectorAll('audio').forEach(a => {
+                a.pause();
+                a.currentTime = 0;
+            });
+        }
+    </script>
+</body>
+</html>
